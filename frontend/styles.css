@@ -1,0 +1,287 @@
+/* Import Bodoni Moda font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap');
+
+/* Color Palette Variables */
+:root {
+    --dark-green: #06362D;
+    --cal-poly-green: #155332;
+    --vanilla: #DEE2B1;
+    --gold: #FFD500;
+    --goldenrod: #D1A505;
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Bodoni Moda', serif;
+    background: linear-gradient(135deg, var(--dark-green) 0%, var(--cal-poly-green) 100%);
+    color: var(--vanilla);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--vanilla);
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* Main Content Layout */
+.content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Section Styles */
+.input-section,
+.output-section {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--cal-poly-green);
+    border-radius: 12px;
+    padding: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+/* Character Counter */
+.char-counter {
+    font-size: 0.9rem;
+    color: var(--vanilla);
+    padding: 5px 12px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.char-counter.warning {
+    color: var(--gold);
+}
+
+.char-counter.limit {
+    color: #ff6b6b;
+    font-weight: 700;
+}
+
+/* Text Boxes */
+.text-box {
+    width: 100%;
+    min-height: 300px;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--vanilla);
+    border-radius: 8px;
+    color: var(--vanilla);
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+.text-box:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(255, 213, 0, 0.3);
+}
+
+.text-box::placeholder {
+    color: rgba(222, 226, 177, 0.5);
+    font-style: italic;
+}
+
+/* Output Box */
+.output-box {
+    position: relative;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.placeholder-text {
+    color: rgba(222, 226, 177, 0.4);
+    font-style: italic;
+    text-align: center;
+    padding-top: 100px;
+}
+
+/* Loading Spinner */
+.spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+}
+
+.spinner.hidden {
+    display: none;
+}
+
+.spinner-circle {
+    width: 60px;
+    height: 60px;
+    border: 6px solid rgba(222, 226, 177, 0.2);
+    border-top: 6px solid var(--gold);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.spinner p {
+    margin-top: 20px;
+    font-size: 1.1rem;
+    color: var(--vanilla);
+    font-style: italic;
+}
+
+/* Button Container */
+.button-container {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid var(--cal-poly-green);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.button-container h3 {
+    text-align: center;
+    font-size: 1.4rem;
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* Tone Buttons */
+.tone-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 15px;
+    background: var(--gold);
+    color: var(--dark-green);
+    border: 3px solid var(--gold);
+    border-radius: 10px;
+    font-family: 'Bodoni Moda', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.tone-button:hover {
+    background: var(--goldenrod);
+    border-color: var(--goldenrod);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+.tone-button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.tone-button:disabled {
+    background: rgba(222, 226, 177, 0.3);
+    border-color: rgba(222, 226, 177, 0.3);
+    color: rgba(6, 54, 45, 0.5);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.button-desc {
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--vanilla);
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .button-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .button-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .text-box {
+        min-height: 200px;
+    }
+}

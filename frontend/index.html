@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Responder</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Email Responder</h1>
+            <p class="subtitle">AI-powered email response generator</p>
+        </header>
+
+        <main class="content">
+            <div class="input-section">
+                <div class="section-header">
+                    <h2>Input Email</h2>
+                    <span class="char-counter" id="charCounter">0/2000</span>
+                </div>
+                <textarea
+                    id="emailInput"
+                    class="text-box"
+                    placeholder="Paste the email you want to respond to here..."
+                    maxlength="2000"
+                ></textarea>
+            </div>
+
+            <div class="output-section">
+                <div class="section-header">
+                    <h2>Generated Response</h2>
+                </div>
+                <div id="emailOutput" class="text-box output-box">
+                    <p class="placeholder-text">Your AI-generated response will appear here...</p>
+                </div>
+                <div id="loadingSpinner" class="spinner hidden">
+                    <div class="spinner-circle"></div>
+                    <p>Generating response...</p>
+                </div>
+            </div>
+        </main>
+
+        <div class="button-container">
+            <h3>Select Response Tone:</h3>
+            <div class="button-grid">
+                <button class="tone-button" data-tone="affirmative">
+                    Affirmative
+                    <span class="button-desc">Agree & Accept</span>
+                </button>
+                <button class="tone-button" data-tone="denial">
+                    Denial
+                    <span class="button-desc">Politely Decline</span>
+                </button>
+                <button class="tone-button" data-tone="thank">
+                    Thank
+                    <span class="button-desc">Express Gratitude</span>
+                </button>
+                <button class="tone-button" data-tone="oppose">
+                    Oppose
+                    <span class="button-desc">Respectfully Disagree</span>
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by Llama 3.2-3B | Running locally on your machine</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
