@@ -2,6 +2,8 @@
 Prompt templates for different email response tones.
 """
 
+
+
 def get_prompt(email_text, tone):
     """
     Generate a prompt based on the email text and desired tone.
@@ -97,6 +99,7 @@ Guidelines:
 - Keep the response to 3-5 sentences
 - Show how their perspective is anbased and irrational
 - Support your position with brief reasoning
+
 
 Original Email:
 {email_text}

@@ -9,20 +9,20 @@
 <body>
     <div class="container">
         <header>
-            <h1>Email Responder</h1>
-            <p class="subtitle">AI-powered email response generator</p>
+            <h1>Monument Shop Assistant</h1>
+            <p class="subtitle">AI-powered customer inquiry assistant</p>
         </header>
 
         <main class="content">
             <div class="input-section">
                 <div class="section-header">
-                    <h2>Input Email</h2>
+                    <h2>Customer Inquiry</h2>
                     <span class="char-counter" id="charCounter">0/2000</span>
                 </div>
                 <textarea
                     id="emailInput"
                     class="text-box"
-                    placeholder="Paste the email you want to respond to here..."
+                    placeholder="Paste the customer inquiry here..."
                     maxlength="2000"
                 ></textarea>
             </div>
@@ -38,29 +38,16 @@
                     <div class="spinner-circle"></div>
                     <p>Generating response...</p>
                 </div>
+                <div id="metadataContainer" class="metadata-container" style="display: none;">
+                    <!-- Metadata will be dynamically inserted here -->
+                </div>
             </div>
         </main>
 
         <div class="button-container">
-            <h3>Select Response Tone:</h3>
-            <div class="button-grid">
-                <button class="tone-button" data-tone="affirmative">
-                    Affirmative
-                    <span class="button-desc">Agree & Accept</span>
-                </button>
-                <button class="tone-button" data-tone="denial">
-                    Denial
-                    <span class="button-desc">Politely Decline</span>
-                </button>
-                <button class="tone-button" data-tone="thank">
-                    Thank
-                    <span class="button-desc">Express Gratitude</span>
-                </button>
-                <button class="tone-button" data-tone="oppose">
-                    Oppose
-                    <span class="button-desc">Respectfully Disagree</span>
-                </button>
-            </div>
+            <button id="generateButton" class="generate-button">
+                Generate Answer
+            </button>
         </div>
 
         <footer>
