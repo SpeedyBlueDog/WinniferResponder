@@ -7,14 +7,18 @@ import ollama
 from database import get_db
 
 
-def explain_database():
+def extract_database_query_info(email_text, model_name='llama3.2:3b'):
     """
-    Provide a brief explanation of the database schema for the LLM.
+    Use LLM to determine what database information is needed to respond to the email.
+
+    Args:
+        email_text: The incoming email text
+        model_name: The Ollama model to use
 
     Returns:
-        str: Description of the database structure and available information
+        dict: Contains 'needs_database' (bool), 'search_criteria' (dict), and 'reasoning' (str)
     """
-    return """DATABASE SCHEMA INFORMATION:
+    database_info = """DATABASE SCHEMA INFORMATION:
 
 We have an 'orders' database table that contains information about client orders. Here are the available fields:
 
@@ -43,19 +47,7 @@ You can search orders by:
 
 Use this information to determine what data you need from the database to respond to client emails."""
 
-
-def extract_database_query_info(email_text, model_name='llama3.2:3b'):
-    """
-    Use LLM to determine what database information is needed to respond to the email.
-
-    Args:
-        email_text: The incoming email text
-        model_name: The Ollama model to use
-
-    Returns:
-        dict: Contains 'needs_database' (bool), 'search_criteria' (dict), and 'reasoning' (str)
-    """
-    prompt = f"""{explain_database()}
+    prompt = f"""{database_info}
 
 Now analyze the following email and determine what information from the database is needed to provide a helpful response.
 
@@ -191,69 +183,3 @@ def format_orders_for_context(orders):
         context += "\n"
 
     return context
-
-
-def generate_database_aware_response(email_text, tone, model_name='llama3.2:3b'):
-    """
-    Generate an email response using database context.
-
-    This is a multi-step process:
-    1. Determine if database info is needed
-    2. Query the database if needed
-    3. Generate response with database context
-
-    Args:
-        email_text: The incoming email to respond to
-        tone: The desired tone (affirmative, denial, thank, oppose)
-        model_name: The Ollama model to use
-
-    Returns:
-        dict: Contains 'response', 'used_database', 'orders_found', and 'reasoning'
-    """
-    # Step 1: Determine what database info is needed
-    query_info = extract_database_query_info(email_text, model_name)
-
-    orders_context = ""
-    orders_found = []
-
-    # Step 2: Query database if needed
-    if query_info['needs_database'] and query_info['search_criteria']:
-        orders_found = query_database_for_email(query_info['search_criteria'])
-        orders_context = format_orders_for_context(orders_found)
-
-    # Step 3: Generate response with context
-    from prompts import get_prompt
-
-    base_prompt = get_prompt(email_text, tone)
-
-    if orders_context:
-        # Enhance prompt with database context
-        enhanced_prompt = f"""{orders_context}
-
-{base_prompt}
-
-IMPORTANT: Use the order information provided above to give specific, accurate details in your response. Reference actual order numbers, dates, and status from the database."""
-    else:
-        enhanced_prompt = base_prompt
-
-    # Generate the response
-    try:
-        response = ollama.generate(
-            model=model_name,
-            prompt=enhanced_prompt,
-            options={
-                'temperature': 0.7,
-                'num_predict': 500
-            }
-        )
-
-        return {
-            'response': response['response'].strip(),
-            'used_database': bool(orders_context),
-            'orders_found': len(orders_found),
-            'reasoning': query_info.get('reasoning', ''),
-            'search_criteria': query_info.get('search_criteria', {})
-        }
-
-    except Exception as e:
-        raise Exception(f"Failed to generate response: {str(e)}")

@@ -29,11 +29,9 @@ IMPORTANT GUIDELINES:
 
 WHAT TO INCLUDE:
 - Directly answer their question with specific details when available
-- Reference order status, delivery dates, costs, or dimensions when relevant
 
 WHAT TO AVOID:
 - Guessing or supporting anything that is not found in the database
-- If the information is not found in the database write "I do not know"
 - Never assume the client knows what they are talking about
 - Technical terminology
 - Mentioning how you retrieved information
@@ -53,7 +51,7 @@ Use the order information above to provide specific, helpful details in your res
 CUSTOMER INQUIRY:
 {email_text}
 
-Write a professional, helpful email response that addresses their inquiry using the order information provided. Be specific and natural in your response."""
+Write a professional email response that addresses their inquiry using the order information provided. Be specific and natural in your response."""
     else:
         # Customer inquiry without database context
         prompt = f"""{base_instructions}
@@ -61,8 +59,8 @@ Write a professional, helpful email response that addresses their inquiry using 
 CUSTOMER INQUIRY:
 {email_text}
 
-Note: No specific order information was found in our records for this inquiry. Provide a helpful response and politely ask for more details if needed to assist them better (such as order number, customer name, or date of order).
+Note: No specific order information was found in our records for this inquiry. Politely ask for more details if needed to assist them better (such as order number, customer name, or date of order).
 
-Write a professional, helpful email response."""
+Write a professional email response."""
 
     return prompt
